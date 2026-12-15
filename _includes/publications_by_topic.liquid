@@ -1,15 +1,40 @@
 {% comment %}
   Publications grouped by research topic. Each entry in _bibliography/papers.bib
   carries a `topic` field matching one of the keys below; within a topic, papers
-  are listed newest first.
+  are listed newest first. Each group is collapsed until the visitor clicks its
+  heading; the paper count beside each heading is filled in by the script below.
 {% endcomment %}
 <div class="publications publications-by-topic">
-  <h3 class="pub-topic">Surgical &amp; Medical Robotics</h3>
-  {% bibliography --group_by none --query @*[topic=medical]* %}
+  <details class="pub-group">
+    <summary>
+      <span class="pub-topic">Surgical &amp; Medical Robotics</span>
+      <span class="pub-count"></span>
+      <i class="fa-solid fa-chevron-down pub-chevron" aria-hidden="true"></i>
+    </summary>
+    {% bibliography --group_by none --query @*[topic=medical]* %}
+  </details>
 
-  <h3 class="pub-topic">Robot Manipulation &amp; Deformable Objects</h3>
-  {% bibliography --group_by none --query @*[topic=deformable]* %}
+  <details class="pub-group">
+    <summary>
+      <span class="pub-topic">Robot Manipulation &amp; Deformable Objects</span>
+      <span class="pub-count"></span>
+      <i class="fa-solid fa-chevron-down pub-chevron" aria-hidden="true"></i>
+    </summary>
+    {% bibliography --group_by none --query @*[topic=deformable]* %}
+  </details>
 
-  <h3 class="pub-topic">Legged &amp; Hybrid Locomotion</h3>
-  {% bibliography --group_by none --query @*[topic=locomotion]* %}
+  <details class="pub-group">
+    <summary>
+      <span class="pub-topic">Legged &amp; Hybrid Locomotion</span>
+      <span class="pub-count"></span>
+      <i class="fa-solid fa-chevron-down pub-chevron" aria-hidden="true"></i>
+    </summary>
+    {% bibliography --group_by none --query @*[topic=locomotion]* %}
+  </details>
 </div>
+<script>
+  document.querySelectorAll('.pub-group').forEach(function (group) {
+    var n = group.querySelectorAll('ol.bibliography > li').length;
+    group.querySelector('.pub-count').textContent = n + (n === 1 ? ' paper' : ' papers');
+  });
+</script>
