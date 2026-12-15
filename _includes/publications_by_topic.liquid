@@ -5,11 +5,11 @@
 {% endcomment %}
 <div class="publications publications-by-topic">
   <h3 class="pub-topic">Surgical &amp; Medical Robotics</h3>
-  {% bibliography --group_by none --sort_by year --order descending --query @*[topic=medical] %}
+  {% bibliography --group_by none --query @*[topic=medical]* %}
 
   <h3 class="pub-topic">Robot Manipulation &amp; Deformable Objects</h3>
-  {% bibliography --group_by none --sort_by year --order descending --query @*[topic=deformable] %}
+  {% bibliography --group_by none --query @*[topic=deformable]* %}
 
   <h3 class="pub-topic">Legged &amp; Hybrid Locomotion</h3>
-  {% bibliography --group_by none --sort_by year --order descending --query @*[topic=locomotion] %}
+  {% bibliography --group_by none --query @*[topic=locomotion]* %}
 </div>
