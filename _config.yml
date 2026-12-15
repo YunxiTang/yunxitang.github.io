@@ -288,8 +288,8 @@ scholar:
   details_link: Details
 
   query: "@*"
-  sort_by: year
-  order: descending
+  sort_by: year,sort_date # sort_date (YYYY-MM) orders papers within a year; it is not displayed
+  order: descending,descending
   group_by: year
   group_order: descending
 
@@ -327,6 +327,7 @@ filtered_bibtex_keywords:
     preview,
     selected,
     slides,
+    sort_date,
     supp,
     topic,
     video,
