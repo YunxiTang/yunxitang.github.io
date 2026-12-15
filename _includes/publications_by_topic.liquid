@@ -1,0 +1,15 @@
+{% comment %}
+  Publications grouped by research topic. Each entry in _bibliography/papers.bib
+  carries a `topic` field matching one of the keys below; within a topic, papers
+  are listed newest first.
+{% endcomment %}
+<div class="publications publications-by-topic">
+  <h3 class="pub-topic">Surgical &amp; Medical Robotics</h3>
+  {% bibliography --group_by none --sort_by year --order descending --query @*[topic=medical] %}
+
+  <h3 class="pub-topic">Robot Manipulation &amp; Deformable Objects</h3>
+  {% bibliography --group_by none --sort_by year --order descending --query @*[topic=deformable] %}
+
+  <h3 class="pub-topic">Legged &amp; Hybrid Locomotion</h3>
+  {% bibliography --group_by none --sort_by year --order descending --query @*[topic=locomotion] %}
+</div>

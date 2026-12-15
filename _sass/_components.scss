@@ -342,6 +342,22 @@ ul.projects {
   color: var(--global-text-color-light);
 }
 
+// Topic headings when the publications are grouped by research topic: serif,
+// sage accent, with a hairline rule so each group reads as its own block.
+.post.about .publications-by-topic h3.pub-topic {
+  font-family: "EB Garamond", Georgia, "Times New Roman", serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--global-accent-sage);
+  margin: 1.25rem 0 0.6rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid var(--global-divider-color);
+
+  &:first-child {
+    margin-top: 0.25rem;
+  }
+}
+
 // Wider screens: the prints share one row, each as wide as its `width` in
 // _data/film.yml asks for, and wide pieces fill a row of their own below.
 @media (min-width: 576px) {

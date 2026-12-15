@@ -107,6 +107,8 @@ layout: default
       {% endif %}
       {% if page.publications.selected_only %}
         {% include selected_papers.liquid %}
+      {% elsif page.publications.by_topic %}
+        {% include publications_by_topic.liquid %}
       {% else %}
         <div class="publications">{% bibliography %}</div>
       {% endif %}
