@@ -1,11 +1,12 @@
 {% comment %}
   Publications grouped by research topic. Each entry in _bibliography/papers.bib
   carries a `topic` field matching one of the keys below; within a topic, papers
-  are listed newest first. Each group is collapsed until the visitor clicks its
-  heading; the paper count beside each heading is filled in by the script below.
+  are listed newest first. The first group starts open and the others stay
+  collapsed until the visitor clicks their heading; the paper count beside
+  each heading is filled in by the script below.
 {% endcomment %}
 <div class="publications publications-by-topic">
-  <details class="pub-group">
+  <details class="pub-group" open>
     <summary>
       <span class="pub-topic">Surgical &amp; Medical Robotics</span>
       <span class="pub-count"></span>
