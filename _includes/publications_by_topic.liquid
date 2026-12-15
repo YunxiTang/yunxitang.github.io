@@ -1,41 +1,58 @@
 {% comment %}
   Publications grouped by research topic. Each entry in _bibliography/papers.bib
   carries a `topic` field matching one of the keys below; within a topic, papers
-  are listed newest first. The first group starts open and the others stay
-  collapsed until the visitor clicks their heading; the paper count beside
-  each heading is filled in by the script below.
+  are listed newest first. The topics sit side by side in one row of tabs; the
+  script below shows one topic's papers at a time (the first by default) and
+  fills in the paper count on each tab. Without JavaScript every list is shown.
 {% endcomment %}
 <div class="publications publications-by-topic">
-  <details class="pub-group" open>
-    <summary>
+  <div class="pub-tabs" role="tablist">
+    <button type="button" class="pub-tab" role="tab" id="pub-tab-medical" aria-controls="pub-panel-medical">
       <span class="pub-topic">Surgical &amp; Medical Robotics</span>
       <span class="pub-count"></span>
-      <i class="fa-solid fa-chevron-down pub-chevron" aria-hidden="true"></i>
-    </summary>
-    {% bibliography --group_by none --query @*[topic=medical]* %}
-  </details>
-
-  <details class="pub-group">
-    <summary>
+    </button>
+    <button type="button" class="pub-tab" role="tab" id="pub-tab-deformable" aria-controls="pub-panel-deformable">
       <span class="pub-topic">Robot Manipulation &amp; Deformable Objects</span>
       <span class="pub-count"></span>
-      <i class="fa-solid fa-chevron-down pub-chevron" aria-hidden="true"></i>
-    </summary>
-    {% bibliography --group_by none --query @*[topic=deformable]* %}
-  </details>
-
-  <details class="pub-group">
-    <summary>
+    </button>
+    <button type="button" class="pub-tab" role="tab" id="pub-tab-locomotion" aria-controls="pub-panel-locomotion">
       <span class="pub-topic">Legged &amp; Hybrid Locomotion</span>
       <span class="pub-count"></span>
-      <i class="fa-solid fa-chevron-down pub-chevron" aria-hidden="true"></i>
-    </summary>
+    </button>
+  </div>
+
+  <div class="pub-panel" role="tabpanel" id="pub-panel-medical" aria-labelledby="pub-tab-medical">
+    {% bibliography --group_by none --query @*[topic=medical]* %}
+  </div>
+  <div class="pub-panel" role="tabpanel" id="pub-panel-deformable" aria-labelledby="pub-tab-deformable">
+    {% bibliography --group_by none --query @*[topic=deformable]* %}
+  </div>
+  <div class="pub-panel" role="tabpanel" id="pub-panel-locomotion" aria-labelledby="pub-tab-locomotion">
     {% bibliography --group_by none --query @*[topic=locomotion]* %}
-  </details>
+  </div>
 </div>
 <script>
-  document.querySelectorAll('.pub-group').forEach(function (group) {
-    var n = group.querySelectorAll('ol.bibliography > li').length;
-    group.querySelector('.pub-count').textContent = n + (n === 1 ? ' paper' : ' papers');
-  });
+  (function () {
+    var tabs = document.querySelectorAll('.publications-by-topic .pub-tab');
+
+    function select(tab) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', on);
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    }
+
+    tabs.forEach(function (tab) {
+      var panel = document.getElementById(tab.getAttribute('aria-controls'));
+      var n = panel.querySelectorAll('ol.bibliography > li').length;
+      tab.querySelector('.pub-count').textContent = n + (n === 1 ? ' paper' : ' papers');
+      tab.addEventListener('click', function () {
+        select(tab);
+      });
+    });
+
+    if (tabs.length) select(tabs[0]);
+  })();
 </script>

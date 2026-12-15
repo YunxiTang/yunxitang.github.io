@@ -342,60 +342,78 @@ ul.projects {
   color: var(--global-text-color-light);
 }
 
-// Publications grouped by research topic: each group is a <details> block whose
-// heading (serif, sage accent, hairline rule) opens and closes its paper list.
+// Publications grouped by research topic: the topics sit side by side as one
+// row of tabs (serif, sage accent); the selected tab's papers show below it.
 .post.about .publications-by-topic {
-  .pub-group {
-    margin-bottom: 0.4rem;
+  .pub-tabs {
+    display: flex;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--global-divider-color);
+    margin-bottom: 0.9rem;
+  }
 
-    > summary {
-      display: flex;
-      align-items: baseline;
-      gap: 0.6rem;
-      padding: 0.35rem 0 0.25rem;
-      border-bottom: 1px solid var(--global-divider-color);
-      cursor: pointer;
-      list-style: none;
-      user-select: none;
+  .pub-tab {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1rem;
+    padding: 0.4rem 0.6rem 0.45rem;
+    margin-bottom: -1px;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      border-color 0.15s,
+      background-color 0.15s;
 
-      &::-webkit-details-marker {
-        display: none;
-      }
+    &:hover {
+      background-color: var(--global-divider-color);
+    }
 
-      &:hover .pub-topic,
-      &:hover .pub-chevron {
-        color: var(--global-theme-color);
-      }
+    &:hover .pub-topic,
+    &.active .pub-topic {
+      color: var(--global-accent-sage);
+    }
+
+    &.active {
+      border-bottom-color: var(--global-accent-sage);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--global-accent-sage);
+      outline-offset: 2px;
+    }
+  }
+
+  .pub-topic {
+    font-family: "EB Garamond", Georgia, "Times New Roman", serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--global-text-color);
+    transition: color 0.15s;
+  }
+
+  .pub-count {
+    font-size: 0.75rem;
+    color: var(--global-text-color-light);
+  }
+
+  // Narrow screens: shrink the labels so the three tabs still fit on one row.
+  @media (max-width: 576px) {
+    .pub-tabs {
+      gap: 0.25rem;
+    }
+
+    .pub-tab {
+      padding: 0.35rem 0.3rem 0.4rem;
     }
 
     .pub-topic {
-      font-family: "EB Garamond", Georgia, "Times New Roman", serif;
-      font-size: 1.2rem;
-      font-weight: 500;
-      color: var(--global-accent-sage);
-      transition: color 0.15s;
-    }
-
-    .pub-count {
-      font-size: 0.8rem;
-      color: var(--global-text-color-light);
-    }
-
-    .pub-chevron {
-      margin-left: auto;
-      font-size: 0.8rem;
-      color: var(--global-text-color-light);
-      transition:
-        transform 0.2s,
-        color 0.15s;
-    }
-
-    &[open] > summary .pub-chevron {
-      transform: rotate(180deg);
-    }
-
-    &[open] > ol.bibliography {
-      margin-top: 0.75rem;
+      font-size: 0.9rem;
     }
   }
 }
