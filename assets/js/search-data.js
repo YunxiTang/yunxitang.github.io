@@ -27,6 +27,9 @@ ninja.data = [{
           section: "News",},{id: "news-one-ijrr-paper-actuation-constrained-control-framework-for-optimal-microswarm-navigation-with-swarm-stability-guarantee-has-been-published",
           title: 'One IJRR paper, “Actuation-constrained control framework for optimal microswarm navigation with swarm stability...',
           description: "",
+          section: "News",},{id: "news-one-ismr-2027-paper-surgforge-a-multi-physics-simulation-and-synthetic-data-platform-for-surgical-robot-learning-has-been-accepted",
+          title: 'One ISMR 2027 paper, “SurgForge: A Multi-Physics Simulation and Synthetic Data Platform for...',
+          description: "",
           section: "News",},{
         id: 'social-cv',
         title: 'CV',
