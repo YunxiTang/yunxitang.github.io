@@ -19,10 +19,6 @@
   url: https://github.com/YunxiTang/Diffusion-Planner
   description: Diffusion-based planning for constrained deformable object manipulation.
 
-- name: Simple Robotic Trajectory Optimization
-  url: https://github.com/YunxiTang/Simple-Robotic-Trajectory-Optimization
-  description: Single- and multiple-shooting DDP with constraints for motion planning of dynamical systems.
-
 - name: Gaussian Processes for Robot
   url: https://github.com/YunxiTang/Gaussian-Processes-for-Robot
   description: Modeling robot dynamics with Gaussian processes.
