@@ -30,6 +30,9 @@ ninja.data = [{
           section: "News",},{id: "news-one-ismr-2027-paper-surgforge-a-multi-physics-simulation-and-synthetic-data-platform-for-surgical-robot-learning-has-been-accepted",
           title: 'One ISMR 2027 paper, “SurgForge: A Multi-Physics Simulation and Synthetic Data Platform for...',
           description: "",
+          section: "News",},{id: "news-released-hm-ilqr-an-open-source-constrained-multiple-shooting-ilqr-solver-for-trajectory-optimization-and-mpc-of-robots-from-a-pendulum-to-a-humanoid-that-flips-code",
+          title: 'Released HM-iLQR, an open-source constrained multiple-shooting iLQR solver for trajectory optimization and MPC...',
+          description: "",
           section: "News",},{
         id: 'social-cv',
         title: 'CV',
