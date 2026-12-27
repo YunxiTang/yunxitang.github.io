@@ -123,6 +123,29 @@ layout: default
             <i class="fa-brands fa-github" aria-hidden="true"></i>
             <a href="{{ project.url }}" rel="external nofollow noopener" target="_blank">{{ project.name }}</a>
             {%- if project.description %}: {{ project.description }}{% endif %}
+            {% if project.media %}
+              <div class="project-media">
+                {% for item in project.media %}
+                  <figure>
+                    {% assign video_path = item.video | prepend: '/assets/video/' %}
+                    <video
+                      src="{{ video_path | relative_url }}"
+                      poster="{{ video_path | replace: '.mp4', '.jpg' | relative_url }}"
+                      width="720"
+                      height="540"
+                      autoplay
+                      muted
+                      loop
+                      playsinline
+                      aria-label="{{ item.caption }}"
+                    ></video>
+                    {% if item.caption %}
+                      <figcaption>{{ item.caption }}</figcaption>
+                    {% endif %}
+                  </figure>
+                {% endfor %}
+              </div>
+            {% endif %}
           </li>
         {% endfor %}
       </ul>

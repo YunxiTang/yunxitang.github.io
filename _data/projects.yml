@@ -3,6 +3,17 @@
 - name: HM-iLQR
   url: https://github.com/YunxiTang/hm-ddp
   description: Constrained multiple-shooting iLQR for trajectory optimization and real-time MPC of robots, from a pendulum to a humanoid, in Python on MuJoCo.
+  # Optional looping clips shown in a row under the entry, from the project website.
+  # Each video (.mp4) needs a poster image of the same name (.jpg); paths are relative to assets/video/.
+  media:
+    - video: hm-ilqr/g1_backflip_opt.mp4
+      caption: Humanoid backflip
+    - video: hm-ilqr/g1_lambada_opt.mp4
+      caption: Dancing after a recorded person
+    - video: hm-ilqr/quadruped_trot_mpc.mp4
+      caption: Quadruped trot under MPC
+    - video: hm-ilqr/sharpa_cube_mpc.mp4
+      caption: Dexterous hand turns a cube
 
 - name: Diffusion Planner
   url: https://github.com/YunxiTang/Diffusion-Planner
