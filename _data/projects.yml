@@ -1,7 +1,7 @@
 # Public GitHub projects listed in the "Projects" section of the about page.
 # They are displayed in the order they are defined here.
 - name: HM-iLQR
-  url: https://github.com/YunxiTang/hm-ddp
+  url: https://yunxitang.github.io/hm-ddp/
   description: Constrained multiple-shooting iLQR for trajectory optimization and real-time MPC of robots, from a pendulum to a humanoid, in Python on MuJoCo.
   # Optional looping clips shown in a row under the entry, from the project website.
   # Each video (.mp4) needs a poster image of the same name (.jpg); paths are relative to assets/video/.

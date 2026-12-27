@@ -697,7 +697,7 @@ ul.projects {
   margin-bottom: 1rem;
   border-radius: 0.25rem;
   background: var(--global-film-wall-color);
-  color: var(--global-text-color-light);
+  color: var(--global-text-color);
   font-family: "EB Garamond", Georgia, "Times New Roman", serif;
   font-size: 1.15rem;
   font-weight: 500;
@@ -721,6 +721,12 @@ ul.projects {
 // The footer blends into the page, set off by a hairline.
 footer.fixed-bottom {
   border-top: 1px solid var(--global-divider-color);
+
+  // Underlined so the links stand out from the footer text by more than colour.
+  a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
 }
 
 // Education: one row per degree, with the years in a column that lines up with the news
