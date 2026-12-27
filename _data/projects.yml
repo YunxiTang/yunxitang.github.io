@@ -1,5 +1,9 @@
 # Public GitHub projects listed in the "Projects" section of the about page.
 # They are displayed in the order they are defined here.
+- name: HM-iLQR
+  url: https://github.com/YunxiTang/hm-ddp
+  description: Constrained multiple-shooting iLQR for trajectory optimization and real-time MPC of robots, from a pendulum to a humanoid, in Python on MuJoCo.
+
 - name: Diffusion Planner
   url: https://github.com/YunxiTang/Diffusion-Planner
   description: Diffusion-based planning for constrained deformable object manipulation.
