@@ -771,7 +771,7 @@ html {
   .post-heading {
     grid-area: heading;
     min-width: 0;
-    text-align: center;
+    text-align: start;
     .desc {
       color: var(--global-text-color-light);
     }
@@ -782,7 +782,7 @@ html {
   }
   .profile-social {
     grid-area: contacts;
-    justify-content: center;
+    justify-content: flex-start;
   }
   .profile {
     grid-area: portrait;
@@ -799,7 +799,6 @@ html {
   &.with-portrait {
     grid-template-columns: minmax(0, 1fr) clamp(10rem, 20vw, 13.3rem);
     grid-template-areas: "heading portrait" "bio portrait" "contacts portrait";
-    padding-right: 2.5rem;
   }
   &.portrait-left.with-portrait {
     grid-template-columns: clamp(10rem, 20vw, 13.3rem) minmax(0, 1fr);
@@ -809,7 +808,6 @@ html {
     &.with-portrait {
       grid-template-columns: minmax(0, 1fr) 6rem;
       grid-template-areas: "heading portrait" "bio bio" "contacts contacts";
-      padding: 2.5rem 0 0;
     }
     &.portrait-left.with-portrait {
       grid-template-columns: 6rem minmax(0, 1fr);
@@ -817,10 +815,6 @@ html {
     }
     .post-heading {
       align-self: center;
-      text-align: left;
-    }
-    .profile-social {
-      justify-content: flex-start;
     }
   }
 }

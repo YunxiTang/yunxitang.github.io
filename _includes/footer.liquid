@@ -9,6 +9,9 @@
   {% if site.last_updated %}
     Last updated: {{ 'now' | date: '%B %d, %Y' }}.
   {% endif %}
+  {% if page.layout == 'about' and site.enable_darkmode %}
+    <button type="button" id="light-toggle">Change theme</button>
+  {% endif %}
 {% endcapture %}
 
 {% if site.footer_fixed %}

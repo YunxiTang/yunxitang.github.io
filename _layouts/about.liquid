@@ -66,14 +66,14 @@ layout: default
   <article>
     <!-- Jump links to the sections below -->
     <nav class="section-nav" aria-label="Sections">
+      {% if page.announcements and page.announcements.enabled -%}
+        <a href="#news">News</a>
+      {%- endif %}
       {% if page.publications and page.publications.enabled -%}
         <a href="#publications">Publications</a>
       {%- endif %}
       {% if page.projects and site.data.projects -%}
         <a href="#projects">Projects</a>
-      {%- endif %}
-      {% if page.announcements and page.announcements.enabled -%}
-        <a href="#news">News</a>
       {%- endif %}
       {% if page.education and site.data.cv.cv.sections.Education -%}
         <a href="#education">Education</a>
@@ -88,6 +88,12 @@ layout: default
         <a href="#photography">Photography</a>
       {%- endif %}
     </nav>
+
+    <!-- News -->
+    {% if page.announcements and page.announcements.enabled %}
+      <h2 id="news"><i class="fa-solid fa-newspaper" aria-hidden="true"></i>News</h2>
+      {% include news.liquid limit=true %}
+    {% endif %}
 
     <!-- Publications -->
     {% if page.publications and page.publications.enabled %}
@@ -142,12 +148,6 @@ layout: default
           </li>
         {% endfor %}
       </ul>
-    {% endif %}
-
-    <!-- News -->
-    {% if page.announcements and page.announcements.enabled %}
-      <h2 id="news"><i class="fa-solid fa-newspaper" aria-hidden="true"></i>News</h2>
-      {% include news.liquid limit=true %}
     {% endif %}
 
     <!-- Education (from _data/cv.yml) -->

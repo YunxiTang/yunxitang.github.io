@@ -33,3 +33,15 @@ footer.sticky-bottom {
     text-align: center;
   }
 }
+
+footer #light-toggle {
+  display: inline;
+  width: auto;
+  height: auto;
+  margin-left: 0.4em;
+  transform: none;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
