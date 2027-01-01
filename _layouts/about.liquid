@@ -2,7 +2,7 @@
 layout: default
 ---
 <div class="post about">
-  <div class="post-header">
+  <div class="post-header{% if page.profile.image %} with-portrait{% endif %}{% if page.profile.align == 'left' %} portrait-left{% endif %}">
     <div class="post-heading">
       <h1 class="post-title">
         {% if site.title == 'blank' %}
@@ -14,16 +14,66 @@ layout: default
       </h1>
       <p class="desc">{{ page.subtitle }}</p>
     </div>
+    <div class="intro-body">
+      <div class="intro-copy">{{ content }}</div>
+
+      {% if page.profile.more_info %}
+        <div class="more-info">{{ page.profile.more_info }}</div>
+      {% endif %}
+    </div>
+    {% if page.profile.image %}
+      <div class="profile">
+        {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+        {% if page.profile.image_circular %}
+          {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
+        {% else %}
+          {% assign profile_image_class = 'img-fluid z-depth-1 rounded' %}
+        {% endif %}
+        {% capture sizes %}(min-width: 768px) 200px, 90px{% endcapture %}
+        {%
+          include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=site.first_name
+          cache_bust=true
+        %}
+      </div>
+    {% endif %}
+    {% if page.social %}
+      {% assign socials = site.data.socials %}
+      <div class="profile-social">
+        {% if socials.email %}
+          <span class="social-item"><a href="mailto:{{ socials.email }}">Email</a></span>
+        {% endif %}
+        {% if socials.scholar_userid %}
+          <span class="social-item"
+            ><a
+              href="https://scholar.google.com/citations?user={{ socials.scholar_userid }}"
+              rel="external nofollow noopener"
+              target="_blank"
+              >Google Scholar</a
+            ></span
+          >
+        {% endif %}
+        {% if socials.github_username %}
+          <span class="social-item"
+            ><a href="https://github.com/{{ socials.github_username }}" rel="external nofollow noopener" target="_blank">GitHub</a></span
+          >
+        {% endif %}
+        {% if socials.cv_pdf %}
+          <span class="social-item"><a href="{{ socials.cv_pdf | relative_url }}">CV</a></span>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+  <article>
     <!-- Jump links to the sections below -->
     <nav class="section-nav" aria-label="Sections">
-      {% if page.announcements and page.announcements.enabled -%}
-        <a href="#news">News</a>
-      {%- endif %}
       {% if page.publications and page.publications.enabled -%}
         <a href="#publications">Publications</a>
       {%- endif %}
       {% if page.projects and site.data.projects -%}
         <a href="#projects">Projects</a>
+      {%- endif %}
+      {% if page.announcements and page.announcements.enabled -%}
+        <a href="#news">News</a>
       {%- endif %}
       {% if page.education and site.data.cv.cv.sections.Education -%}
         <a href="#education">Education</a>
@@ -38,72 +88,13 @@ layout: default
         <a href="#photography">Photography</a>
       {%- endif %}
     </nav>
-  </div>
-
-  <article>
-    <div class="about-intro{% if page.profile %} has-profile{% if page.profile.align == 'left' %} profile-on-left{% endif %}{% endif %}">
-      {% if page.profile %}
-        <div class="profile">
-          {% if page.profile.image %}
-            {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-            {% if page.profile.image_circular %}
-              {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-            {% else %}
-              {% assign profile_image_class = 'img-fluid z-depth-1 rounded' %}
-            {% endif %}
-            {% capture sizes %}(min-width: 576px) 195px, 150px{% endcapture %}
-            {%
-              include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-              cache_bust=true
-            %}
-          {% endif %}
-        </div>
-      {% endif %}
-
-      <div class="intro-body">
-        <div class="intro-copy">{{ content }}</div>
-
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
-        {% if page.social %}
-          {% assign socials = site.data.socials %}
-          <div class="profile-social">
-            {% if socials.email %}
-              <span class="social-item"><a href="mailto:{{ socials.email }}">Email</a></span>
-            {% endif %}
-            {% if socials.scholar_userid %}
-              <span class="social-item"
-                ><a
-                  href="https://scholar.google.com/citations?user={{ socials.scholar_userid }}"
-                  rel="external nofollow noopener"
-                  target="_blank"
-                  >Google Scholar</a
-                ></span
-              >
-            {% endif %}
-            {% if socials.github_username %}
-              <span class="social-item"
-                ><a href="https://github.com/{{ socials.github_username }}" rel="external nofollow noopener" target="_blank">GitHub</a></span
-              >
-            {% endif %}
-            {% if socials.cv_pdf %}
-              <span class="social-item"><a href="{{ socials.cv_pdf | relative_url }}">CV</a></span>
-            {% endif %}
-          </div>
-        {% endif %}
-      </div>
-    </div>
-
-    <!-- News -->
-    {% if page.announcements and page.announcements.enabled %}
-      <h2 id="news"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i>News</h2>
-      {% include news.liquid limit=true %}
-    {% endif %}
 
     <!-- Publications -->
     {% if page.publications and page.publications.enabled %}
-      <h2 id="publications"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>Publications</h2>
+      <h2 id="publications"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Publications</h2>
+      {% if page.research_summary %}
+        <p class="research-summary">{{ page.research_summary }}</p>
+      {% endif %}
       {% if page.publications.note %}
         <p class="publications-note">{{ page.publications.note }}</p>
       {% endif %}
@@ -153,6 +144,12 @@ layout: default
       </ul>
     {% endif %}
 
+    <!-- News -->
+    {% if page.announcements and page.announcements.enabled %}
+      <h2 id="news"><i class="fa-solid fa-newspaper" aria-hidden="true"></i>News</h2>
+      {% include news.liquid limit=true %}
+    {% endif %}
+
     <!-- Education (from _data/cv.yml) -->
     {% if page.education and site.data.cv.cv.sections.Education %}
       <h2 id="education"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>Education</h2>
@@ -195,7 +192,7 @@ layout: default
 
     <!-- Film photographs (from _data/film.yml) -->
     {% if page.film and site.data.film and site.data.film.size > 0 %}
-      <h2 id="photography"><i class="fa-solid fa-camera-retro" aria-hidden="true"></i>Film Photography</h2>
+      <h2 id="photography"><i class="fa-solid fa-camera" aria-hidden="true"></i>Film Photography</h2>
       <p class="tagline">Researcher by day, photographer now and then.</p>
       <div class="film-wall">
         {% for photo in site.data.film %}

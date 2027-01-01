@@ -4,32 +4,31 @@
 @use "variables" as v;
 @use "sass:color";
 
-// Low-saturation palette in the spirit of Hideaki Hamada's photographs: a white page with
-// soft slate text and a washed, dusty blue accent.
+// White background, slate-blue ink and copper details for the academic homepage.
 :root {
   color-scheme: light;
   --global-bg-color: #ffffff;
   --global-code-bg-color: rgba(63, 70, 72, 0.06);
-  --global-text-color: #3f4648;
-  --global-text-color-light: #6b7473;
-  --global-theme-color: #557985;
-  --global-hover-color: #86a3ab;
+  --global-text-color: #282d35;
+  --global-text-color-light: #606672;
+  --global-theme-color: #394e72;
+  --global-hover-color: #864322;
   --global-hover-text-color: #ffffff;
   --global-footer-bg-color: #ffffff;
-  --global-footer-text-color: #6b7473;
-  --global-footer-link-color: #557985;
-  --global-distill-app-color: #6b7473;
+  --global-footer-text-color: #606672;
+  --global-footer-link-color: #394e72;
+  --global-distill-app-color: #606672;
   --global-divider-color: rgba(63, 70, 72, 0.12);
   --global-card-bg-color: #ffffff;
-  --global-highlight-color: #3f4648;
+  --global-highlight-color: #282d35;
   --global-back-to-top-bg-color: rgba(63, 70, 72, 0.4);
   --global-back-to-top-text-color: #ffffff;
   --global-newsletter-bg-color: #ffffff;
-  --global-newsletter-text-color: #3f4648;
-  --global-film-wall-color: #e4e8e5;
-  --global-accent-rose: #b98674;
-  --global-accent-sage: #7f9a88;
-  // The light theme sits on plain white; only the dark theme has colour washes.
+  --global-newsletter-text-color: #282d35;
+  --global-film-wall-color: #e6e3df;
+  --global-accent-rose: #914822;
+  --global-accent-sage: #576478;
+  --global-icon-bg: #f2e6d7;
   --global-bg-wash: none;
 
   --global-tip-block: #42b983;
@@ -79,32 +78,29 @@
 // Dark mode keeps the same hues at dusk: a muted blue-grey ground with warm cream text.
 html[data-theme="dark"] {
   color-scheme: dark;
-  --global-bg-color: #23292c;
+  --global-bg-color: #20232a;
   --global-code-bg-color: #2c3438;
-  --global-text-color: #d9d6cd;
-  --global-text-color-light: #8f9896;
-  --global-theme-color: #a9c0c6;
-  --global-hover-color: #7f989f;
-  --global-hover-text-color: #23292c;
-  --global-footer-bg-color: #23292c;
-  --global-footer-text-color: #8f9896;
-  --global-footer-link-color: #a9c0c6;
-  --global-distill-app-color: #d9d6cd;
-  --global-divider-color: #3a4347;
-  --global-card-bg-color: #2a3135;
+  --global-text-color: #e7e5e2;
+  --global-text-color-light: #b4b8c2;
+  --global-theme-color: #b6c9e8;
+  --global-hover-color: #f3bc93;
+  --global-hover-text-color: #20232a;
+  --global-footer-bg-color: #20232a;
+  --global-footer-text-color: #b4b8c2;
+  --global-footer-link-color: #b6c9e8;
+  --global-distill-app-color: #e7e5e2;
+  --global-divider-color: #414650;
+  --global-card-bg-color: #2a2e36;
   --global-highlight-color: #e9e6de;
   --global-back-to-top-bg-color: rgba(217, 214, 205, 0.5);
-  --global-back-to-top-text-color: #23292c;
-  --global-newsletter-bg-color: #d9d6cd;
-  --global-newsletter-text-color: #23292c;
-  --global-film-wall-color: #2f383c;
-  --global-accent-rose: #c9a193;
-  --global-accent-sage: #9fb5a5;
-  // Soft washes of colour: rose from the top right, blue from the left, sage at the bottom.
-  --global-bg-wash:
-    radial-gradient(60rem 36rem at 100% 0%, rgba(160, 115, 102, 0.18), transparent 70%),
-    radial-gradient(50rem 34rem at 0% 14rem, rgba(88, 130, 140, 0.2), transparent 70%),
-    linear-gradient(180deg, transparent 55%, rgba(98, 126, 114, 0.16) 100%);
+  --global-back-to-top-text-color: #20232a;
+  --global-newsletter-bg-color: #e7e5e2;
+  --global-newsletter-text-color: #20232a;
+  --global-film-wall-color: #32363e;
+  --global-accent-rose: #efb289;
+  --global-accent-sage: #b1bbcf;
+  --global-icon-bg: #3b332a;
+  --global-bg-wash: none;
 
   --global-tip-block: #42b983;
   --global-tip-block-bg: #215d42;

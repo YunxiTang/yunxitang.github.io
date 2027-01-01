@@ -6,7 +6,7 @@
   fills in the paper count on each tab. Without JavaScript every list is shown.
 {% endcomment %}
 <div class="publications publications-by-topic">
-  <div class="pub-tabs" role="tablist">
+  <div class="pub-tabs" role="tablist" aria-label="Research topics">
     <button type="button" class="pub-tab" role="tab" id="pub-tab-medical" aria-controls="pub-panel-medical">
       <span class="pub-topic">Medical Robotics</span>
       <span class="pub-count"></span>
@@ -21,13 +21,13 @@
     </button>
   </div>
 
-  <div class="pub-panel" role="tabpanel" id="pub-panel-medical" aria-labelledby="pub-tab-medical">
+  <div class="pub-panel" role="tabpanel" tabindex="0" id="pub-panel-medical" aria-labelledby="pub-tab-medical">
     {% bibliography --group_by none --query @*[topic=medical]* %}
   </div>
-  <div class="pub-panel" role="tabpanel" id="pub-panel-deformable" aria-labelledby="pub-tab-deformable">
+  <div class="pub-panel" role="tabpanel" tabindex="0" id="pub-panel-deformable" aria-labelledby="pub-tab-deformable">
     {% bibliography --group_by none --query @*[topic=deformable]* %}
   </div>
-  <div class="pub-panel" role="tabpanel" id="pub-panel-locomotion" aria-labelledby="pub-tab-locomotion">
+  <div class="pub-panel" role="tabpanel" tabindex="0" id="pub-panel-locomotion" aria-labelledby="pub-tab-locomotion">
     {% bibliography --group_by none --query @*[topic=locomotion]* %}
   </div>
 </div>
@@ -39,15 +39,38 @@
       tabs.forEach(function (t) {
         var on = t === tab;
         t.classList.toggle('active', on);
+        t.tabIndex = on ? 0 : -1;
         t.setAttribute('aria-selected', on);
         document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
       });
     }
 
-    tabs.forEach(function (tab) {
+    tabs.forEach(function (tab, index) {
       var panel = document.getElementById(tab.getAttribute('aria-controls'));
       var n = panel.querySelectorAll('ol.bibliography > li').length;
       tab.querySelector('.pub-count').textContent = n + (n === 1 ? ' paper' : ' papers');
+      tab.addEventListener('keydown', function (event) {
+        var next;
+        switch (event.key) {
+          case 'ArrowRight':
+            next = (index + 1) % tabs.length;
+            break;
+          case 'ArrowLeft':
+            next = (index - 1 + tabs.length) % tabs.length;
+            break;
+          case 'Home':
+            next = 0;
+            break;
+          case 'End':
+            next = tabs.length - 1;
+            break;
+          default:
+            return;
+        }
+        event.preventDefault();
+        select(tabs[next]);
+        tabs[next].focus();
+      });
       tab.addEventListener('click', function () {
         select(tab);
       });

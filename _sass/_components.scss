@@ -101,7 +101,6 @@ html {
     margin-bottom: 1.5rem;
 
     .post-title {
-      font-size: 2rem;
       margin-bottom: 0.25rem;
     }
 
@@ -116,31 +115,32 @@ html {
       margin-bottom: 0.5rem;
     }
 
-    // Section titles share the serif of the paper titles, in the dusty-blue accent with a
-    // short rose rule beneath.
+    // An icon and a fine rule mark the start of each section.
     > h2 {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
       font-family: "EB Garamond", Georgia, "Times New Roman", serif;
       font-size: 1.75rem;
       font-weight: 600;
-      color: var(--global-theme-color);
+      color: var(--global-text-color);
 
-      // Icon in front of each section title, in the rose accent.
       > i {
-        width: 1.3em;
-        margin-right: 0.45rem;
-        font-size: 0.72em;
-        text-align: center;
-        vertical-align: 0.08em;
+        display: inline-grid;
+        place-items: center;
+        flex: 0 0 2rem;
+        height: 2rem;
+        border-radius: 0.45rem;
+        font-size: 1rem;
+        background: var(--global-icon-bg);
         color: var(--global-accent-rose);
       }
 
       &::after {
         content: "";
-        display: block;
-        width: 2.2rem;
-        height: 2px;
-        margin-top: 0.15rem;
-        background: var(--global-accent-rose);
+        flex: 1;
+        height: 1px;
+        background: var(--global-divider-color);
       }
       margin-top: 2rem;
       margin-bottom: 0.8rem;
@@ -240,25 +240,15 @@ html {
   }
 }
 
-// Text-only social links ("Email / Google Scholar / ...") rendered under the intro
-// text on the about page, aligned with the biography.
+// Contact links form one wrapping row between the identity and biography.
 .profile-social {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: 0.2rem 0.5rem;
-  margin: 1rem 0 0;
+  gap: 0.35rem 1.05rem;
+  font-size: 0.95rem;
 
   .social-item {
-    display: inline-flex;
-    gap: 0.5rem;
     white-space: nowrap;
-
-    // "/" between items, kept outside the link so it is not clickable.
-    & + .social-item::before {
-      content: "/";
-      color: var(--global-text-color-light);
-    }
   }
 
   a {
@@ -332,7 +322,6 @@ ul.projects {
   justify-content: center;
   gap: 1rem;
   padding: 1.5rem 1.25rem;
-  background: var(--global-film-wall-color);
   border-radius: 2px;
 
   // Phones: normal prints sit two to a row, wide ones take a row of their own.
@@ -674,7 +663,7 @@ ul.projects {
 // The name shares the serif of the section titles.
 .post.about .post-header .post-title {
   font-family: "EB Garamond", Georgia, "Times New Roman", serif;
-  font-size: 2.6rem;
+  font-size: clamp(1.8rem, 3.6vw, 2.8rem);
   font-weight: 600;
   line-height: 1.1;
 }
@@ -695,7 +684,6 @@ ul.projects {
   aspect-ratio: 3 / 2;
   margin-bottom: 1rem;
   border-radius: 0.25rem;
-  background: var(--global-film-wall-color);
   color: var(--global-text-color);
   font-family: "EB Garamond", Georgia, "Times New Roman", serif;
   font-size: 1.15rem;
@@ -776,11 +764,76 @@ html {
 }
 
 .post.about .post-header {
-  display: block;
+  display: grid;
+  grid-template-areas: "heading" "bio" "contacts";
+  gap: 0.6rem clamp(1rem, 4vw, 3rem);
+  padding: 1rem 0 0;
   .post-heading {
-    padding-right: 2.75rem;
+    grid-area: heading;
+    min-width: 0;
+    text-align: center;
+    .desc {
+      color: var(--global-text-color-light);
+    }
   }
+  .intro-body {
+    grid-area: bio;
+    min-width: 0;
+  }
+  .profile-social {
+    grid-area: contacts;
+    justify-content: center;
+  }
+  .profile {
+    grid-area: portrait;
+    align-self: center;
+    width: 100%;
+    figure {
+      margin: 0;
+    }
+    img {
+      display: block;
+      max-width: 100%;
+    }
+  }
+  &.with-portrait {
+    grid-template-columns: minmax(0, 1fr) clamp(10rem, 20vw, 13.3rem);
+    grid-template-areas: "heading portrait" "bio portrait" "contacts portrait";
+    padding-right: 2.5rem;
+  }
+  &.portrait-left.with-portrait {
+    grid-template-columns: clamp(10rem, 20vw, 13.3rem) minmax(0, 1fr);
+    grid-template-areas: "portrait heading" "portrait bio" "portrait contacts";
+  }
+  @media (max-width: 767.98px) {
+    &.with-portrait {
+      grid-template-columns: minmax(0, 1fr) 6rem;
+      grid-template-areas: "heading portrait" "bio bio" "contacts contacts";
+      padding: 2.5rem 0 0;
+    }
+    &.portrait-left.with-portrait {
+      grid-template-columns: 6rem minmax(0, 1fr);
+      grid-template-areas: "portrait heading" "bio bio" "contacts contacts";
+    }
+    .post-heading {
+      align-self: center;
+      text-align: left;
+    }
+    .profile-social {
+      justify-content: flex-start;
+    }
+  }
+}
 
+.site-toolbar #light-toggle {
+  top: 1.75rem;
+  right: 1.35rem;
+  color: var(--global-text-color);
+  background: transparent;
+  border-radius: 50%;
+}
+
+.post.about {
   .section-nav {
     display: flex;
     flex-wrap: wrap;
@@ -813,50 +866,31 @@ html {
   --about-date-width: 7.5rem;
   --about-column-gap: 1rem;
 
-  .about-intro {
-    display: grid;
-    gap: 1.25rem;
-    align-items: start;
-  }
-
   .intro-body {
     min-width: 0;
     line-height: 1.65;
   }
 
-  .intro-copy {
-    p {
-      margin-bottom: 0.75rem;
-    }
-
-    ul {
-      padding-left: 1.25rem;
-      margin-bottom: 0;
-    }
-
-    li + li {
-      margin-top: 0.2rem;
-    }
+  .intro-copy p {
+    max-width: 78ch;
+    margin-bottom: 0.5rem;
   }
-
-  .about-intro .profile {
-    width: 10rem;
-    margin: 0;
-
-    figure {
-      margin: 0;
-    }
-
-    img {
-      display: block;
-      width: 100%;
-      max-width: none;
-    }
+  .research-summary {
+    max-width: 76ch;
+    margin-bottom: 0.5rem;
   }
 
   article > ul:not(.projects) {
     padding-left: 1.25rem;
     line-height: 1.65;
+  }
+
+  .news-archive summary {
+    width: fit-content;
+    padding: 0.55rem 0;
+    color: var(--global-theme-color);
+    font-weight: 500;
+    cursor: pointer;
   }
 
   .news {
@@ -886,31 +920,22 @@ html {
   }
 }
 
-@media (min-width: 576px) {
-  .post.about .about-intro.has-profile {
-    grid-template-columns: minmax(0, 1fr) clamp(10rem, 20vw, 13rem);
-    column-gap: 2rem;
+@media (min-width: 768px) {
+  .post.about ul.projects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem 2rem;
 
-    .intro-body {
-      grid-column: 1;
-      grid-row: 1;
-    }
+    li:has(.project-media) {
+      grid-column: 1 / -1;
+      padding: 1rem 0;
+      border-block: 1px solid var(--global-divider-color);
 
-    .profile {
-      grid-column: 2;
-      grid-row: 1;
-      width: 100%;
-    }
-
-    &.profile-on-left {
-      grid-template-columns: clamp(10rem, 20vw, 13rem) minmax(0, 1fr);
-
-      .profile {
-        grid-column: 1;
+      > i {
+        position: static;
       }
-
-      .intro-body {
-        grid-column: 2;
+      .project-media {
+        margin-bottom: 0;
       }
     }
   }
@@ -948,5 +973,22 @@ html {
         }
       }
     }
+  }
+}
+
+@media (max-width: 575.98px) {
+  body:has(.post.about) {
+    padding-bottom: 0;
+
+    footer.fixed-bottom {
+      position: static;
+      margin-top: 2rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }

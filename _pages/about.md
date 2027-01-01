@@ -4,6 +4,8 @@ title: About
 permalink: /
 subtitle: Postdoctoral Researcher in Robotics & AI
 
+research_summary: My research focuses on safety-aware autonomous surgical systems, modeling, planning, and manipulation of deformable objects, and in-hand object reconstruction and manipulation.
+
 profile:
   align: right
   image: yxt_v1.jpg
@@ -24,14 +26,11 @@ social: true # includes social icons at the bottom of the page
 
 announcements:
   enabled: true # includes a list of news items
+  preview_count: 3 # show earlier items in an expandable list
   scrollable: false # adds a vertical scroll bar if there are more than 3 news items
   limit: # leave blank to include all the news in the `_news` folder
 ---
 
-I am a Postdoctoral Researcher in robotics and artificial intelligence at The Chinese University of Hong Kong (CUHK), affiliated with the Multi-Scale Medical Robotics Center in Hong Kong SAR. I received my Ph.D. from the Bioinspired Robotics and Medical Technology [(BMT)](https://biomedirobotics.com/) group at CUHK, advised by [Prof. Samuel Au](https://www4.mae.cuhk.edu.hk/peoples/au-kwok-wai-samuel/).
+I am a Postdoctoral Researcher in robotics and artificial intelligence at The Chinese University of Hong Kong (CUHK), affiliated with the Multi-Scale Medical Robotics Center in Hong Kong SAR.
 
-My current research interests include:
-
-- Safety-aware autonomous surgical systems
-- Deformable object modeling, planning, and manipulation
-- In-hand object reconstruction and manipulation
+I received my Ph.D. from the Bioinspired Robotics and Medical Technology [(BMT)](https://biomedirobotics.com/) group at CUHK, advised by [Prof. Samuel Au](https://www4.mae.cuhk.edu.hk/peoples/au-kwok-wai-samuel/).
